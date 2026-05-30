@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<h1><%= title %></h1>
+
+<form action="/blog/new" method="POST">
+  <label for="title">Título:</label>
+  <input type="text" id="title" name="title" required>
+
+  <label for="content">Contenido:</label>
+  <textarea id="content" name="content" rows="6" required></textarea>
+
+  <button type="submit">Guardar artículo</button>
+</form>
+
+<%- include('partials/footer') %>

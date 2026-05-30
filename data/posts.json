@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "El inicio de mi emprendimiento",
+    "date": "2026-05-29",
+    "content": "Hoy comienza una nueva etapa...",
+    "comments": [],
+    "views": 20
+  },
+  {
+    "id": 2,
+    "title": "Cómo nació mi pasión por crear",
+    "date": "2026-05-28",
+    "content": "Desde pequeña me encantaba transformar materiales...",
+    "comments": [],
+    "views": 150
+  },
+  {
+    "id": 3,
+    "title": "Un paseo para recordar",
+    "date": "2026-05-30",
+    "content": "Dylan en el parque",
+    "comments": [],
+    "views": 1
+  }
+]
