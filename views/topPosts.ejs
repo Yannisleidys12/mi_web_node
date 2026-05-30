@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<h1><%= title %></h1>
+
+<section>
+  <% if (posts && posts.length > 0) { %>
+    <% posts.forEach(post => { %>
+      <article>
+        <h2><a href="/blog/<%= post.id %>"><%= post.title %></a></h2>
+        <small><%= post.date %></small>
+        <p><%= post.content.substring(0, 100) %>...</p>
+        <p><strong>👁️ Visitas:</strong> <%= post.views || 0 %></p>
+        <hr>
+      </article>
+    <% }) %>
+  <% } else { %>
+    <p>No hay artículos disponibles todavía.</p>
+  <% } %>
+</section>
+
+<p>
+  <a href="/blog" style="padding:10px; background:#1976d2; color:#fff; border-radius:4px; text-decoration:none;">
+    ⬅ Volver al blog
+  </a>
+</p>
+
+<%- include('partials/footer') %>

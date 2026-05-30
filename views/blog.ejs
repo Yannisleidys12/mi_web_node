@@ -1,0 +1,61 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<h1><%= title %></h1>
+
+<!-- Buscador -->
+<form action="/blog/search" method="GET" style="margin-bottom:20px;">
+  <input type="text" name="q" placeholder="Buscar artículos..." required>
+  <button type="submit">🔍 Buscar</button>
+</form>
+
+<!-- Botones principales -->
+<p>
+  <a href="/blog/new" style="padding:10px; background:#2e7d32; color:#fff; border-radius:4px; text-decoration:none;">
+    ➕ Crear nuevo artículo
+  </a>
+  <a href="/blog/top" style="padding:10px; background:#fbc02d; color:#000; border-radius:4px; text-decoration:none; margin-left:10px;">
+    ⭐ Ver artículos más vistos
+  </a>
+</p>
+
+<section>
+  <% if (posts && posts.length > 0) { %>
+    <% posts.forEach(post => { %>
+      <article>
+        <h2><a href="/blog/<%= post.id %>"><%= post.title %></a></h2>
+        <small><%= post.date %></small>
+        <p><%= post.content.substring(0, 100) %>...</p>
+        <p><strong>👁️ Visitas:</strong> <%= post.views || 0 %></p>
+
+        <!-- Botones de acción -->
+        <p>
+          <a href="/blog/<%= post.id %>/edit" style="padding:5px; background:#1976d2; color:#fff; border-radius:4px; text-decoration:none;">✏ Editar</a>
+          <form action="/blog/<%= post.id %>/delete" method="POST" style="display:inline;">
+            <button type="submit" style="padding:5px; background:#e53935; color:#fff; border-radius:4px; border:none;">🗑 Eliminar</button>
+          </form>
+        </p>
+        <hr>
+      </article>
+    <% }) %>
+  <% } else { %>
+    <p>No hay artículos disponibles todavía.</p>
+  <% } %>
+</section>
+
+<!-- ✅ Paginador protegido -->
+<div style="margin-top:20px;">
+  <% if (typeof totalPages !== 'undefined' && totalPages > 1) { %>
+    <nav>
+      <% for (let i = 1; i <= totalPages; i++) { %>
+        <% if (i === currentPage) { %>
+          <span style="padding:5px; font-weight:bold;"><%= i %></span>
+        <% } else { %>
+          <a href="/blog?page=<%= i %>" style="padding:5px; text-decoration:none;"><%= i %></a>
+        <% } %>
+      <% } %>
+    </nav>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

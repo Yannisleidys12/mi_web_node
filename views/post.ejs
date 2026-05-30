@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<h1><%= post.title %></h1>
+<small><%= post.date %></small>
+<p><strong>👁️ Visitas:</strong> <%= post.views || 0 %></p>
+
+<section>
+  <p><%= post.content %></p>
+</section>
+
+<hr>
+
+<!-- ✅ Sección de comentarios -->
+<h2>Comentarios</h2>
+<% if (post.comments && post.comments.length > 0) { %>
+  <ul>
+    <% post.comments.forEach(comment => { %>
+      <li>
+        <strong><%= comment.author %></strong> (<%= comment.date %>): 
+        <p><%= comment.text %></p>
+      </li>
+    <% }) %>
+  </ul>
+<% } else { %>
+  <p>No hay comentarios todavía.</p>
+<% } %>
+
+<!-- ✅ Formulario para añadir comentario -->
+<form action="/blog/<%= post.id %>/comment" method="POST" style="margin-top:20px;">
+  <label for="author">Nombre:</label>
+  <input type="text" id="author" name="author" placeholder="Tu nombre">
+
+  <label for="text">Comentario:</label>
+  <textarea id="text" name="text" rows="4" required></textarea>
+
+  <button type="submit" style="margin-top:10px;">Añadir comentario</button>
+</form>
+
+<p style="margin-top:20px;">
+  <a href="/blog" style="padding:10px; background:#e57373; color:#fff; border-radius:4px; text-decoration:none;">
+    ⬅ Volver al blog
+  </a>
+</p>
+
+<%- include('partials/footer') %>
